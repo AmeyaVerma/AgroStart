@@ -24,6 +24,15 @@ React 19, Vite, Tailwind CSS, Framer Motion, Lenis (smooth scrolling) and React 
 - `src/data/content.js` - all the words, services, courses and pictures in one place. Change text here.
 - `public/img`, `public/video`, `public/brand` - pictures, the "How AgroStart works" video and logos.
 
+## Languages
+
+The site is written in English. The English / हिन्दी / ଓଡ଼ିଆ buttons swap the words on the page using
+`src/i18n/hi.js` and `src/i18n/or.js`, which pair each English sentence with its translation
+(`src/lib/translate.js` does the swapping). When you add or change English text, add the same text with its
+translation to both files; anything missing stays in English. While `npm run dev` is running, type
+`__i18nMissing()` in the browser console to list text that has no translation yet.
+Add `translate="no"` to an element to keep it in English (names, phone numbers, the logo).
+
 ## Pictures
 
 Pictures of farmers and fields are made with AI and are labelled on the site. The only real person shown is the founder, Prakash Chandra Panda.

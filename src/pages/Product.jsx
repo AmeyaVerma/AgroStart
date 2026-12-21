@@ -64,7 +64,7 @@ export default function Product() {
               </div>
               <a href={ask(name)} target="_blank" rel="noreferrer" data-testid={`ask-${name.toLowerCase()}`}
                 className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F7F5EE] px-5 py-3 text-sm font-semibold transition-transform duration-300 hover:-translate-y-0.5 ${btn}`}>
-                <MessageCircle className="h-4 w-4" /> Ask about {name}
+                <MessageCircle className="h-4 w-4" /> {`Ask about ${name}`}
               </a>
             </div>
           </article>

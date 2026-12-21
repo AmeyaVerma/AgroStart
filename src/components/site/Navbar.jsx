@@ -9,7 +9,7 @@ import { cn } from "../../lib/utils";
 const LangSwitch = ({ id }) => {
   const { lang, setLang } = useLang();
   return (
-    <div className="flex items-center rounded-full border border-[#D8D2C2] bg-white p-1" role="group" aria-label="Language" data-testid={`lang-switcher-${id}`}>
+    <div className="flex items-center rounded-full border border-[#D8D2C2] bg-white p-1" role="group" aria-label="Language" translate="no" data-testid={`lang-switcher-${id}`}>
       {LANGS.map((l, i) => (
         <button
           key={l.code}
@@ -37,17 +37,6 @@ export const PartnerButton = ({ testId, children = "Partner with us", className 
   </Link>
 );
 
-const LangNotice = () => {
-  const { lang } = useLang();
-  const l = LANGS.find((x) => x.code === lang);
-  if (lang === "en") return null;
-  return (
-    <div className="bg-[#1E4731] text-[#F7F5EE] text-xs sm:text-sm px-5 py-2 text-center" data-testid="lang-notice">
-      <span className="font-semibold">{l.label}:</span> The {l.name} version is being prepared and will be checked by a native reader before launch. English is shown for now.
-    </div>
-  );
-};
-
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -67,7 +56,6 @@ export const Navbar = () => {
 
   return (
     <header className={`sticky top-0 z-50 border-b transition-colors duration-300 ${scrolled ? "bg-[#F7F5EE]/90 backdrop-blur-md border-[#D8D2C2]" : "bg-[#F7F5EE] border-transparent"}`} data-testid="site-header">
-      <LangNotice />
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-5 sm:px-8 py-[1.15rem]">
         <Link to="/" data-testid="nav-logo" aria-label="AgroStart home"><Logo large /></Link>
         <nav className="hidden lg:flex items-center gap-6 xl:gap-9" aria-label="Main">

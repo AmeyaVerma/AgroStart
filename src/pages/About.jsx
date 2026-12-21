@@ -16,7 +16,7 @@ const Founder = () => (
         lines={["Prakash", <span key="2" className="italic text-[#C25E37]">Chandra Panda</span>]} />
       <Reveal>
         <p className="mt-5 text-lg font-semibold text-[#1E4731]">Founder Director, AgroStart</p>
-        <p className="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-[#526055]">Prakash leads {LEGAL_NAME}, based in Bhubaneswar, Odisha. The company offers agriculture solutions for farmers, FPOs and institutions: farm planning, training, processing set-up and digital advice.</p>
+        <p className="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-[#526055]">{`Prakash leads ${LEGAL_NAME}, based in Bhubaneswar, Odisha. The company offers agriculture solutions for farmers, FPOs and institutions: farm planning, training, processing set-up and digital advice.`}</p>
       </Reveal>
     </div>
   </section>
@@ -29,7 +29,7 @@ const WhoWeAre = () => (
       <MaskLines as="h2" testId="about-headline" className="font-display font-semibold tracking-[-0.02em] leading-[0.98] text-[#12251B] text-5xl sm:text-6xl lg:text-[5.2rem]"
         lines={["Agriculture solutions", "for every farm,", <span key="3" className="italic text-[#C25E37]">in your own language</span>]} />
       <Reveal>
-        <p className="mt-10 max-w-2xl text-base md:text-lg leading-relaxed text-[#526055]">{LEGAL_NAME} is based in Bhubaneswar, Odisha, India. We work with farmers, rural youth, FPO teams and partner organisations on farm planning, training, processing and digital advice, in plain language.</p>
+        <p className="mt-10 max-w-2xl text-base md:text-lg leading-relaxed text-[#526055]">{`${LEGAL_NAME} is based in Bhubaneswar, Odisha, India. We work with farmers, rural youth, FPO teams and partner organisations on farm planning, training, processing and digital advice, in plain language.`}</p>
       </Reveal>
     </div>
     <Reveal className="lg:col-span-5">
@@ -129,7 +129,7 @@ const Contact = () => (
               className="group rounded-3xl bg-white border border-[#D8D2C2] p-7 transition-[border-color,transform] duration-300 hover:border-[#1E4731] hover:-translate-y-1">
               <I className="h-5 w-5 text-[#C25E37]" />
               <p className="mt-8 eyebrow !text-[#526055]">{k}</p>
-              <p className="mt-2 font-display text-2xl font-semibold text-[#12251B] break-words">{v}</p>
+              <p className="mt-2 font-display text-2xl font-semibold text-[#12251B] break-words" translate={id === "address" ? undefined : "no"}>{v}</p>
             </Tag>
           );
         })}

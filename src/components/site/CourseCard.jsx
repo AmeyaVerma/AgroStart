@@ -23,7 +23,7 @@ export const CourseCard = ({ course, index }) => (
       <div className="mt-auto pt-8">
         <div className="flex flex-wrap gap-2 text-xs text-[#1E4731]">
           <span className="flex items-center gap-1.5 rounded-full bg-[#EFECE1] px-3 py-1.5"><Signal className="h-3.5 w-3.5" />{course.level}</span>
-          <span className="flex items-center gap-1.5 rounded-full bg-[#EFECE1] px-3 py-1.5"><Clock className="h-3.5 w-3.5" />{course.hours} hours</span>
+          <span className="flex items-center gap-1.5 rounded-full bg-[#EFECE1] px-3 py-1.5"><Clock className="h-3.5 w-3.5" />{`${course.hours} hours`}</span>
           <span className="rounded-full bg-[#EFECE1] px-3 py-1.5">{course.mode}</span>
         </div>
         <div className="mt-5 flex items-center justify-between border-t border-[#EFECE1] pt-5">
