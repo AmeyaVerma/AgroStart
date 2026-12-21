@@ -1,16 +1,33 @@
-# React + Vite
+# AgroStart website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The website of AgroStart Agribusiness (OPC) Pvt. Ltd., Bhubaneswar, Odisha: agriculture solutions for farmers, FPOs, institutions and CSR partners.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```
+npm install
+npm run dev
+```
 
-## React Compiler
+Then open http://localhost:5173. `npm run build` makes the production files in `dist/`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the Oxlint configuration
+React 19, Vite, Tailwind CSS, Framer Motion, Lenis (smooth scrolling) and React Router.
+`rolldown` is pinned to 1.1.4 in `package.json` on purpose: newer builds are blocked by Windows app control on the development machine.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Where things are
+
+- `src/pages/` - Home, Product, Academy, About, Partner and the course pages.
+- `src/components/tree/` - the growing tree on the Home page, drawn on a canvas as you scroll.
+- `src/components/site/` - header, footer and shared animation pieces.
+- `src/data/content.js` - all the words, services, courses and pictures in one place. Change text here.
+- `public/img`, `public/video`, `public/brand` - pictures, the "How AgroStart works" video and logos.
+
+## Pictures
+
+Pictures of farmers and fields are made with AI and are labelled on the site. The only real person shown is the founder, Prakash Chandra Panda.
+
+## Deploying
+
+Vercel builds the site from this repository. The `team-preview` branch makes a preview link; `master` is the live site at agrostart.in.
