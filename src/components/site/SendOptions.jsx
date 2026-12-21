@@ -25,8 +25,9 @@ export const SentPanel = ({ via, links, onEdit, testId }) => {
   const app = via === "email" ? "email app" : "WhatsApp";
   return (
     <div ref={ref} tabIndex={-1} role="status" className="rounded-3xl bg-[#12251B] p-8 text-[#F7F5EE] outline-none" data-testid={testId}>
-      <p className="font-display text-3xl leading-snug">One more step: press send in your {app}.</p>
-      <p className="mt-4 text-sm leading-relaxed text-[#c9d3c4]">Your details reach us only after you send the message. If nothing opened, try again below, or contact us at {PHONE} or {EMAIL}.</p>
+      <p className="font-display text-3xl leading-snug">{`One more step: press send in your ${app}.`}</p>
+      <p className="mt-4 text-sm leading-relaxed text-[#c9d3c4]">Your details reach us only after you send the message. If nothing opened, try again below, or contact us:</p>
+      <p className="mt-1 text-sm text-[#c9d3c4]" translate="no">{PHONE} · {EMAIL}</p>
       <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
         <a href={links.whatsapp} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-white">Open WhatsApp</a>
         <a href={links.email} className="underline underline-offset-4 hover:text-white">Open email</a>

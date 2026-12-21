@@ -4,6 +4,7 @@ import { MaskLines, Reveal, SectionHead } from "../components/site/Reveal";
 import { CourseCard, SampleNotice } from "../components/site/CourseCard";
 import { PartnerCTA } from "../components/site/PartnerCTA";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/ui/accordion";
+import { inPageLanguage } from "../lib/translate";
 import { ALSO_WELCOME, AUDIENCE, COURSES, DURATIONS, FAQ, LEARN_STEPS, PHYGITAL } from "../data/content";
 
 const wrap = "mx-auto max-w-[1400px] px-5 sm:px-8";
@@ -23,7 +24,8 @@ const FILTERS = [
 
 const matches = (c, f, q) => {
   const dur = DURATIONS.find((d) => d.label === f.duration);
-  const text = `${c.title} ${c.topic} ${c.desc}`.toLowerCase();
+  // Searches the English words and the ones on screen, so Hindi and Odia searches work too.
+  const text = [c.title, c.topic, c.desc].flatMap((t) => [t, inPageLanguage(t)]).join(" ").toLowerCase();
   return (
     (!q || text.includes(q.toLowerCase())) &&
     (f.topic === ALL || c.topic === f.topic) &&
@@ -127,7 +129,7 @@ export default function Academy() {
             ))}
           </div>
           <div className="mt-5 flex items-center justify-between text-sm">
-            <span className="text-[#526055]" data-testid="course-result-count">{list.length} of {COURSES.length} courses</span>
+            <span className="text-[#526055]" data-testid="course-result-count">{`${list.length} of ${COURSES.length} courses`}</span>
             <button onClick={() => { setF(EMPTY); setQ(""); }} disabled={!dirty} className="inline-flex items-center gap-1.5 font-semibold text-[#C25E37] disabled:text-[#9aa59c] transition-colors" data-testid="clear-filters-btn">
               <X className="h-4 w-4" /> Clear filters
             </button>

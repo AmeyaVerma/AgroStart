@@ -44,11 +44,11 @@ export const Footer = () => (
           </ul>
         </div>
       </div>
-      <p className="mt-20 font-display font-bold leading-none tracking-tighter text-[18vw] lg:text-[13rem] text-[#1E4731] select-none" aria-hidden="true">AgroStart</p>
+      <p className="mt-20 font-display font-bold leading-none tracking-tighter text-[18vw] lg:text-[13rem] text-[#1E4731] opacity-50 select-none" aria-hidden="true" translate="no">AgroStart</p>
       <div className="mt-6 flex flex-col sm:flex-row justify-between gap-3 border-t border-[#1E4731] pt-6 text-xs text-[#c9d3c4]">
-        <span data-testid="footer-copyright">© {year} {LEGAL_NAME}</span>
+        <span data-testid="footer-copyright" translate="no">© {year} {LEGAL_NAME}</span>
         <span data-testid="footer-ai-note">Pictures of farmers and fields on this site are illustrations made with AI.</span>
-        <span>English / हिन्दी / ଓଡ଼ିଆ</span>
+        <span translate="no">English / हिन्दी / ଓଡ଼ିଆ</span>
       </div>
     </div>
   </footer>

@@ -23,18 +23,18 @@ body {
   margin: 0;
   background: var(--sand);
   color: var(--forest);
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Oriya", "Nirmala UI", "Kohinoor Devanagari", "Oriya Sangam MN", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection { background: var(--terra); color: #fff; }
 
-.font-display { font-family: "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums; }
+.font-display { font-family: "Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Oriya", "Nirmala UI", "Kohinoor Devanagari", "Oriya Sangam MN", Georgia, serif; font-variant-numeric: lining-nums; }
 body { word-spacing: 0.04em; }
-.font-mono { font-family: "JetBrains Mono", monospace; }
+.font-mono { font-family: "JetBrains Mono", "Noto Sans Devanagari", "Noto Sans Oriya", "Nirmala UI", "Kohinoor Devanagari", "Oriya Sangam MN", monospace; }
 
 .eyebrow {
-  font-family: "JetBrains Mono", monospace;
+  font-family: "JetBrains Mono", "Noto Sans Devanagari", "Noto Sans Oriya", "Nirmala UI", "Kohinoor Devanagari", "Oriya Sangam MN", monospace;
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -106,3 +106,10 @@ body { word-spacing: 0.04em; }
   }
   * { @apply border-border; }
 }
+
+/* Hindi and Odia. Their letters join and carry marks above and below the line, so
+   no letter-spacing, no slanted text and taller lines than the English headings use. */
+html:is([lang="hi"], [lang="or"]) * { letter-spacing: 0 !important; }
+html:is([lang="hi"], [lang="or"]) :is(em, i, .italic) { font-style: normal; }
+html:is([lang="hi"], [lang="or"]) :is(h1, h2, h3, h1 *, h2 *, h3 *) { line-height: 1.3 !important; }
+html:is([lang="hi"], [lang="or"]) .eyebrow { font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Oriya", "Nirmala UI", "Kohinoor Devanagari", "Oriya Sangam MN", sans-serif; font-size: 0.85rem; }
