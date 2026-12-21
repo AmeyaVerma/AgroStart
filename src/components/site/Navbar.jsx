@@ -4,6 +4,7 @@ import { Phone, Menu, X, ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
 import { NAV, LANGS, PHONE, PHONE_RAW } from "../../data/content";
 import { useLang } from "../../lib/lang";
+import { cn } from "../../lib/utils";
 
 const LangSwitch = ({ id }) => {
   const { lang, setLang } = useLang();
@@ -15,7 +16,7 @@ const LangSwitch = ({ id }) => {
           onClick={() => setLang(l.code)}
           data-testid={`lang-${l.code}-${id}`}
           aria-pressed={lang === l.code}
-          className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${lang === l.code ? "bg-[#12251B] text-[#F7F5EE]" : "text-[#526055] hover:text-[#12251B]"}`}
+          className={`rounded-full px-[0.86rem] py-[0.43rem] text-[0.86rem] font-semibold transition-colors ${lang === l.code ? "bg-[#12251B] text-[#F7F5EE]" : "text-[#526055] hover:text-[#12251B]"}`}
         >
           {l.label}
           {i < LANGS.length - 1 && <span className="sr-only"> / </span>}
@@ -29,7 +30,7 @@ export const PartnerButton = ({ testId, children = "Partner with us", className 
   <Link
     to="/partner"
     data-testid={testId}
-    className={`group inline-flex items-center gap-2 rounded-full bg-[#C25E37] px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] duration-300 hover:bg-[#A84C27] hover:-translate-y-0.5 ${className}`}
+    className={cn("group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#C25E37] px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] duration-300 hover:bg-[#A84C27] hover:-translate-y-0.5", className)}
   >
     {children}
     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
@@ -62,27 +63,27 @@ export const Navbar = () => {
   }, []);
 
   const linkCls = ({ isActive }) =>
-    `relative text-sm font-medium transition-colors ${isActive ? "text-[#12251B]" : "text-[#526055] hover:text-[#12251B]"} after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:bg-[#C25E37] after:transition-[width] after:duration-300 ${isActive ? "after:w-full" : "after:w-0 hover:after:w-full"}`;
+    `relative text-base font-medium transition-colors ${isActive ? "text-[#12251B]" : "text-[#526055] hover:text-[#12251B]"} after:absolute after:-bottom-1.5 after:left-0 after:h-[2px] after:bg-[#C25E37] after:transition-[width] after:duration-300 ${isActive ? "after:w-full" : "after:w-0 hover:after:w-full"}`;
 
   return (
     <header className={`sticky top-0 z-50 border-b transition-colors duration-300 ${scrolled ? "bg-[#F7F5EE]/90 backdrop-blur-md border-[#D8D2C2]" : "bg-[#F7F5EE] border-transparent"}`} data-testid="site-header">
       <LangNotice />
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-5 sm:px-8 py-4">
-        <Link to="/" data-testid="nav-logo" aria-label="AgroStart home"><Logo /></Link>
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-5 sm:px-8 py-[1.15rem]">
+        <Link to="/" data-testid="nav-logo" aria-label="AgroStart home"><Logo large /></Link>
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-9" aria-label="Main">
           {NAV.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.to === "/"} className={linkCls} data-testid={`nav-${n.label.toLowerCase()}`}>{n.label}</NavLink>
           ))}
         </nav>
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-3 xl:gap-4">
           <LangSwitch id="desktop" />
-          <a href={`tel:+${PHONE_RAW}`} data-testid="nav-phone" className="flex items-center gap-2 text-sm font-medium text-[#1E4731] hover:text-[#C25E37] transition-colors whitespace-nowrap">
-            <Phone className="h-4 w-4" /> {PHONE}
+          <a href={`tel:+${PHONE_RAW}`} data-testid="nav-phone" className="hidden xl:flex items-center gap-2 text-base font-medium text-[#1E4731] hover:text-[#C25E37] transition-colors whitespace-nowrap">
+            <Phone className="h-[1.15rem] w-[1.15rem]" /> {PHONE}
           </a>
-          <PartnerButton testId="nav-partner-btn" />
+          <PartnerButton testId="nav-partner-btn" className="px-[1.44rem] py-[0.86rem] text-base" />
         </div>
-        <button className="lg:hidden rounded-full border border-[#D8D2C2] bg-white p-2.5" onClick={() => setOpen((o) => !o)} aria-label="Menu" data-testid="mobile-menu-toggle">
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        <button className="lg:hidden rounded-full border border-[#D8D2C2] bg-white p-3" onClick={() => setOpen((o) => !o)} aria-label="Menu" data-testid="mobile-menu-toggle">
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
       {open && (

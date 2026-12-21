@@ -189,14 +189,14 @@ const GrowingTree = ({ groups }) => {
   const focusCard = (k) => { if (active !== k) goTo(k); };
 
   return (
-    <section ref={wrapRef} className="relative -mt-20" style={{ height: `${(END * SCREENS_PER_STEP + 1) * 100}svh` }} data-testid="service-tree">
+    <section ref={wrapRef} className="relative -mt-[5.75rem]" style={{ height: `${(END * SCREENS_PER_STEP + 1) * 100}svh` }} data-testid="service-tree">
       <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-hidden bg-[#F7F5EE]">
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
 
         <Farmers side={-1} groupRef={(el) => { farmers.current[0] = el; }} />
         <Farmers side={1} groupRef={(el) => { farmers.current[1] = el; }} />
 
-        <div ref={introRef} className="absolute inset-x-0 top-[calc(5rem+5svh)] mx-auto max-w-[1400px] px-5 sm:px-8"><Headline /></div>
+        <div ref={introRef} className="absolute inset-x-0 top-[calc(5.75rem+5svh)] mx-auto max-w-[1400px] px-5 sm:px-8"><Headline /></div>
         <div ref={introSoilRef} className="absolute inset-x-0 top-[71svh] mx-auto md:top-[66svh] max-w-[1400px] px-5 sm:px-8">
           <p className="max-w-md text-sm leading-relaxed text-[#E6ECE3] md:max-w-[34vw] md:text-base lg:max-w-md">{INTRO}</p>
           <p className="mt-3 text-sm font-semibold text-[#C9E8A0]">Scroll to grow the tree</p>
