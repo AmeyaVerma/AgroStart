@@ -145,6 +145,8 @@ export default {
     "Partnerships with government, research, FPOs, industry and funders.": "ସରକାର, ଗବେଷଣା ଅନୁଷ୍ଠାନ, FPO, ଶିଳ୍ପ ଓ ଅନୁଦାନକାରୀଙ୍କ ସହ ସହଭାଗିତା।",
 
     // Product
+    "From the field to the cowshed.": "ଜମିରୁ ଗୁହାଳ ପର୍ଯ୍ୟନ୍ତ।",
+    "Simple tools in your language.": "ଆପଣଙ୍କ ଭାଷାରେ ସହଜ ସାଧନ।",
     "Two products.": "ଦୁଇଟି ଉତ୍ପାଦ।",
     "One for crops, one for cattle.": "ଗୋଟିଏ ଫସଲ ପାଇଁ, ଗୋଟିଏ ଗାଈଗୋରୁ ପାଇଁ।",
     "For the field": "ଜମି ପାଇଁ",

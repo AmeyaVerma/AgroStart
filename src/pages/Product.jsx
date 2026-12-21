@@ -5,12 +5,6 @@ import { PHONE_RAW } from "../data/content";
 const ask = (name) =>
   `https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(`Hello AgroStart, I would like to know more about ${name}.`)}`;
 
-const VISION_GRID_STYLE = {
-  backgroundImage:
-    "linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)",
-  backgroundSize: "56px 56px",
-};
-
 const LivePill = ({ label = "Preview" }) => (
   <span className="absolute right-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#101C16]/85 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
     <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80] shadow-[0_0_0_3px_rgba(74,222,128,0.25)]" />
@@ -60,19 +54,19 @@ export default function Product() {
   return (
     <main data-testid="product-page" className="bg-[#EFECE1] pb-24 pt-14 sm:pt-20">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-        <header className="mx-auto max-w-3xl text-center">
+        <header className="max-w-5xl">
           <p className="eyebrow">AgroStart Products</p>
           <MaskLines
             testId="product-headline"
             className="mt-4 font-display text-5xl font-semibold leading-[0.95] tracking-[-0.025em] text-[#12251B] sm:text-6xl lg:text-[5.2rem]"
             lines={[
-              "Two products.",
+              "From the field to the cowshed.",
               <span key="2" className="italic text-[#C25E37]">
-                One for crops, one for cattle.
+                Simple tools in your language.
               </span>,
             ]}
           />
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#526055] sm:text-base">
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#526055] sm:text-base">
             Built to keep farm and livestock guidance calm, local, and practical. Full details will be added here soon.
           </p>
         </header>
@@ -125,7 +119,6 @@ export default function Product() {
                     alt="Odisha farmer examining young moringa leaves in morning sunlight"
                     className="aspect-[4/3] w-full object-cover"
                   />
-                  <div className="pointer-events-none absolute inset-0" style={VISION_GRID_STYLE} aria-hidden="true" />
                   <LivePill label="Preview" />
                   <div className="absolute left-[6%] top-[18%] z-20 rounded-xl border border-white/15 bg-[#101E18]/85 px-3 py-2 text-[11px] text-white backdrop-blur-md">
                     <span className="block text-[10px] text-white/70">Leaf Health</span>
