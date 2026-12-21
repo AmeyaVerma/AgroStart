@@ -8,6 +8,11 @@ import { Farmers, placeFarmers } from "./Farmers";
 // The journey runs from 0 (seed) to END (whole tree, with farmers beside it). Branch k is open around k + 1.6.
 const END = 7.5;
 const SCREENS_PER_STEP = 0.95;
+// The seed's opening (u 0 to 1, before the first branch) gets more scrolling than each branch, so it grows slowly.
+const SEED_SCREENS = 1.6;
+const TOTAL_SCREENS = SEED_SCREENS + (END - 1) * SCREENS_PER_STEP;
+const toU = (screens) => (screens < SEED_SCREENS ? screens / SEED_SCREENS : 1 + (screens - SEED_SCREENS) / SCREENS_PER_STEP);
+const toScreens = (u) => (u < 1 ? u * SEED_SCREENS : SEED_SCREENS + (u - 1) * SCREENS_PER_STEP);
 const fade = (u, a, b) => clamp((u - a) / (b - a));
 
 const FirstBadge = () => (
@@ -103,7 +108,7 @@ const GrowingTree = ({ groups }) => {
       // The page may be leaving: React clears the refs a moment before this effect is cleaned up.
       if (stopped || !wrap) return;
       frame = requestAnimationFrame(render);
-      const u = clamp(-wrap.getBoundingClientRect().top / (wrap.offsetHeight - h)) * END;
+      const u = toU(clamp(-wrap.getBoundingClientRect().top / (wrap.offsetHeight - h)) * TOTAL_SCREENS);
       // Between scrolls only the breeze moves: half the frames are enough, and slower devices skip it.
       if (u === lastU && (now - lastPaint < 32 || cost > 14)) return;
       const moved = u !== lastU;
@@ -177,7 +182,7 @@ const GrowingTree = ({ groups }) => {
   const goTo = (k) => {
     const el = wrapRef.current;
     const top = el.getBoundingClientRect().top + window.scrollY;
-    const y = top + ((k + 1.62) / END) * (el.offsetHeight - stageRef.current.clientHeight);
+    const y = top + (toScreens(k + 1.62) / TOTAL_SCREENS) * (el.offsetHeight - stageRef.current.clientHeight);
     if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.6 });
     else window.scrollTo(0, y);
   };
@@ -189,7 +194,7 @@ const GrowingTree = ({ groups }) => {
   const focusCard = (k) => { if (active !== k) goTo(k); };
 
   return (
-    <section ref={wrapRef} className="relative -mt-[5.75rem]" style={{ height: `${(END * SCREENS_PER_STEP + 1) * 100}svh` }} data-testid="service-tree">
+    <section ref={wrapRef} className="relative -mt-[5.75rem]" style={{ height: `${(TOTAL_SCREENS + 1) * 100}svh` }} data-testid="service-tree">
       <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-hidden bg-[#F7F5EE]">
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
 
