@@ -1,4 +1,21 @@
 {
+  "redirects": [
+    {
+      "source": "/resources",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/:lang(en|hi|or)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/:lang(en|hi|or)/:path*",
+      "destination": "/:path*",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
