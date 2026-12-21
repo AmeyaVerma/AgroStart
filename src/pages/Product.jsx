@@ -5,12 +5,6 @@ import { PHONE_RAW } from "../data/content";
 const ask = (name) =>
   `https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(`Hello AgroStart, I would like to know more about ${name}.`)}`;
 
-const VISION_GRID_STYLE = {
-  backgroundImage:
-    "linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)",
-  backgroundSize: "56px 56px",
-};
-
 const LivePill = ({ label = "Preview" }) => (
   <span className="absolute right-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#101C16]/85 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
     <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80] shadow-[0_0_0_3px_rgba(74,222,128,0.25)]" />
@@ -125,7 +119,6 @@ export default function Product() {
                     alt="Odisha farmer examining young moringa leaves in morning sunlight"
                     className="aspect-[4/3] w-full object-cover"
                   />
-                  <div className="pointer-events-none absolute inset-0" style={VISION_GRID_STYLE} aria-hidden="true" />
                   <LivePill label="Preview" />
                   <div className="absolute left-[6%] top-[18%] z-20 rounded-xl border border-white/15 bg-[#101E18]/85 px-3 py-2 text-[11px] text-white backdrop-blur-md">
                     <span className="block text-[10px] text-white/70">Leaf Health</span>
