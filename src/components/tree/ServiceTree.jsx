@@ -97,9 +97,13 @@ const GrowingTree = ({ groups }) => {
       if (lift !== null) el.style.translate = `0 ${lift}px`;
     };
 
+    let stopped = false;
     const render = (now) => {
+      const wrap = wrapRef.current;
+      // The page may be leaving: React clears the refs a moment before this effect is cleaned up.
+      if (stopped || !wrap) return;
       frame = requestAnimationFrame(render);
-      const u = clamp(-wrapRef.current.getBoundingClientRect().top / (wrapRef.current.offsetHeight - h)) * END;
+      const u = clamp(-wrap.getBoundingClientRect().top / (wrap.offsetHeight - h)) * END;
       // Between scrolls only the breeze moves: half the frames are enough, and slower devices skip it.
       if (u === lastU && (now - lastPaint < 32 || cost > 14)) return;
       const moved = u !== lastU;
@@ -159,10 +163,11 @@ const GrowingTree = ({ groups }) => {
     measure();
     const view = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(frame);
-      if (e.isIntersecting) frame = requestAnimationFrame(render);
+      if (e.isIntersecting && !stopped) frame = requestAnimationFrame(render);
     });
     view.observe(wrapRef.current);
     return () => {
+      stopped = true;
       cancelAnimationFrame(frame);
       size.disconnect();
       view.disconnect();
