@@ -54,19 +54,19 @@ export default function Product() {
   return (
     <main data-testid="product-page" className="bg-[#EFECE1] pb-24 pt-14 sm:pt-20">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-        <header className="mx-auto max-w-3xl text-center">
+        <header className="max-w-5xl">
           <p className="eyebrow">AgroStart Products</p>
           <MaskLines
             testId="product-headline"
             className="mt-4 font-display text-5xl font-semibold leading-[0.95] tracking-[-0.025em] text-[#12251B] sm:text-6xl lg:text-[5.2rem]"
             lines={[
-              "Two products.",
+              "From the field to the cowshed.",
               <span key="2" className="italic text-[#C25E37]">
-                One for crops, one for cattle.
+                Simple tools in your language.
               </span>,
             ]}
           />
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#526055] sm:text-base">
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#526055] sm:text-base">
             Built to keep farm and livestock guidance calm, local, and practical. Full details will be added here soon.
           </p>
         </header>
